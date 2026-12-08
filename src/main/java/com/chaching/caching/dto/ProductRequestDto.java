@@ -1,7 +1,12 @@
 package com.chaching.caching.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+
 public class ProductRequestDto {
+    @NotBlank(message = "name is required")
     private String name;
+    @Positive(message = "price must be greater than 0")
     private int price;
     private String description;
 
