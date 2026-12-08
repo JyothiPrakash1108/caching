@@ -2,6 +2,7 @@ package com.chaching.caching.service;
 
 import com.chaching.caching.dto.ProductRequestDto;
 import com.chaching.caching.dto.ProductResponseDto;
+import com.chaching.caching.mapper.ProductMapper;
 import com.chaching.caching.models.Product;
 import com.chaching.caching.repository.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +20,7 @@ public class ProductService {
         product.setName(requestDto.getName());
         product.setDescription(requestDto.getDescription());
         product.setPrice(requestDto.getPrice());
-        return productRepository.save(product);
+        Product saved = productRepository.save(product);
+        return ProductMapper.toProductResponseDto(saved);
     }
 }
