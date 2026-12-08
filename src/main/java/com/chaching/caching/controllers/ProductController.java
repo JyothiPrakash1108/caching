@@ -8,6 +8,8 @@ import com.chaching.caching.service.ProductService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.CacheControl;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -33,8 +35,13 @@ public class ProductController {
     public ResponseEntity<ApiResponse<ProductResponseDto>> getProductById(@PathVariable Long productId){
         ProductResponseDto product = productService.getProductById(productId);
         return ResponseEntity.ok()
-                .cacheControl(CacheControl.noCache())
-                .body(new ApiResponse<>(true, product));
+                .cacheControl(CacheControl.noCache())                .body(new ApiResponse<>(true, product));
+    }
+    @PutMapping("/products/{productId}")
+    public ResponseEntity<ApiResponse<ProductResponseDto>> updateProduct(@PathVariable Long productId,
+            @Valid @RequestBody ProductRequestDto requestDto){
+        ProductResponseDto updated = productService.updateProduct(productId, requestDto);
+        return ResponseEntity.ok(new ApiResponse<>(true, updated));
     }
     @GetMapping("/products")
     public ResponseEntity<ApiResponse<List<ProductResponseDto>>> getAllProducts(){

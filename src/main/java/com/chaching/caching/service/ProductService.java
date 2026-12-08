@@ -32,6 +32,14 @@ public class ProductService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found"));
         return ProductMapper.toProductResponseDto(product);
     }
+    public ProductResponseDto updateProduct(Long productId, ProductRequestDto requestDto){
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found"));
+        product.setName(requestDto.getName());
+        product.setDescription(requestDto.getDescription());
+        product.setPrice(requestDto.getPrice());
+        return ProductMapper.toProductResponseDto(productRepository.save(product));
+    }
     public List<ProductResponseDto> getAllProducts(){
         List<Product> products = productRepository.findAll();
         return ProductMapper.toProductResponseDtoList(products);
