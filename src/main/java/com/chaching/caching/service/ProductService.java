@@ -8,6 +8,8 @@ import com.chaching.caching.repository.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class ProductService {
     private ProductRepository productRepository;
@@ -22,5 +24,9 @@ public class ProductService {
         product.setPrice(requestDto.getPrice());
         Product saved = productRepository.save(product);
         return ProductMapper.toProductResponseDto(saved);
+    }
+    public List<ProductResponseDto> getAllProducts(){
+        List<Product> products = productRepository.findAll();
+        return ProductMapper.toProductResponseDtoList(products);
     }
 }
