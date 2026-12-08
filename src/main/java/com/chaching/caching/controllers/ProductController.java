@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
 import java.net.URI;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api")
@@ -28,8 +29,13 @@ public class ProductController {
         return ResponseEntity.created(uri).body(new ApiResponse(true,savedProduct));
     }
     @GetMapping("/products/{productId}")
-    public ResponseEntity<ApiResponse<ProductResponseDto>> getProdcut(@PathVariable Long productId){
+    public ResponseEntity<ApiResponse<ProductResponseDto>> getProductById(@PathVariable Long productId){
         ProductResponseDto product = productService.getProductById(productId);
-        return ResponseEntity.ok(new ApiResponse(true,product));
+        return ResponseEntity.ok(new ApiResponse<>(true, product));
+    }
+    @GetMapping("/products")
+    public ResponseEntity<ApiResponse<List<ProductResponseDto>>> getAllProducts(){
+        List<ProductResponseDto> products = productService.getAllProducts();
+        return ResponseEntity.ok(new ApiResponse<>(true, products));
     }
 }

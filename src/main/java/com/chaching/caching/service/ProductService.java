@@ -6,7 +6,9 @@ import com.chaching.caching.mapper.ProductMapper;
 import com.chaching.caching.models.Product;
 import com.chaching.caching.repository.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -25,8 +27,9 @@ public class ProductService {
         Product saved = productRepository.save(product);
         return ProductMapper.toProductResponseDto(saved);
     }
-    public ProductResponseDto getProductById(Long prodcutId){
-        Product product =  productRepository.getById(prodcutId);
+    public ProductResponseDto getProductById(Long productId){
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found"));
         return ProductMapper.toProductResponseDto(product);
     }
     public List<ProductResponseDto> getAllProducts(){
