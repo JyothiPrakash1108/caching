@@ -7,6 +7,7 @@ import com.chaching.caching.models.Product;
 import com.chaching.caching.service.ProductService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,11 +32,15 @@ public class ProductController {
     @GetMapping("/products/{productId}")
     public ResponseEntity<ApiResponse<ProductResponseDto>> getProductById(@PathVariable Long productId){
         ProductResponseDto product = productService.getProductById(productId);
-        return ResponseEntity.ok(new ApiResponse<>(true, product));
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.noCache())
+                .body(new ApiResponse<>(true, product));
     }
     @GetMapping("/products")
     public ResponseEntity<ApiResponse<List<ProductResponseDto>>> getAllProducts(){
         List<ProductResponseDto> products = productService.getAllProducts();
-        return ResponseEntity.ok(new ApiResponse<>(true, products));
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.noCache())
+                .body(new ApiResponse<>(true, products));
     }
 }
