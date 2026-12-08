@@ -25,6 +25,10 @@ public class ProductService {
         Product saved = productRepository.save(product);
         return ProductMapper.toProductResponseDto(saved);
     }
+    public ProductResponseDto getProductById(Long prodcutId){
+        Product product =  productRepository.getById(prodcutId);
+        return ProductMapper.toProductResponseDto(product);
+    }
     public List<ProductResponseDto> getAllProducts(){
         List<Product> products = productRepository.findAll();
         return ProductMapper.toProductResponseDtoList(products);
