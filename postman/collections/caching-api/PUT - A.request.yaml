@@ -1,0 +1,18 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/products/1
+method: PUT
+headers:
+  If-Match: "{{etag_product}}"
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Chair\",\r
+
+    \  \"price\": 800,\r
+
+    \  \"description\": \"User A \"\r
+
+    }"
+order: 4369921343282907

@@ -1,0 +1,26 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/products/1
+method: GET
+headers:
+  If-None-Match: '{{etag_product}}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("returns 200 (first call) or 304 (unchanged)", function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 304]);
+      });
+
+      if (pm.response.code === 304) {
+          pm.test("304 has empty body", function () {
+              pm.expect(pm.response.text()).to.be.empty;
+          });
+      }
+
+      // store this endpoint's own ETag for the next call
+      const etag = pm.response.headers.get("ETag");
+      if (pm.response.code === 200 && etag) {
+          pm.environment.set("etag_product", etag);
+      }
+    language: text/javascript
+order: 977490596304146

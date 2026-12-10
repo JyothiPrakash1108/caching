@@ -1,0 +1,8 @@
+name: caching-api
+values:
+  - key: etag
+    value: ''
+  - key: etag_all_products
+    value: ''
+  - key: etag_product
+    value: ''
