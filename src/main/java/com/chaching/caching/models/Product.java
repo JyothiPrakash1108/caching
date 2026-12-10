@@ -1,9 +1,6 @@
 package com.chaching.caching.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Product {
@@ -13,14 +10,17 @@ public class Product {
     private String name;
     private int price;
     private String description;
+    @Version
+    private Long version;
     public Product(){
 
     }
-    public Product(Long product_id, String name, int price, String description) {
+    public Product(Long product_id, String name, int price, String description,Long version) {
         this.product_id = product_id;
         this.name = name;
         this.price = price;
         this.description = description;
+        this.version = version;
     }
 
     public Long getProduct_id() {
@@ -53,5 +53,13 @@ public class Product {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
     }
 }

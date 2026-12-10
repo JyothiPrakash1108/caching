@@ -17,6 +17,8 @@ public class ProductMapper {
         productResponseDto.setProduct_id(product.getProduct_id());
         productResponseDto.setName(product.getName());
         productResponseDto.setPrice(product.getPrice());
-        productResponseDto.setDescription(product.getDescription());        return productResponseDto;
+        productResponseDto.setVersion(product.getVersion());
+        productResponseDto.setDescription(product.getDescription());
+        return productResponseDto;
     }
 }

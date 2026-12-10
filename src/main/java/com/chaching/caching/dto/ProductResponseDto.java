@@ -5,7 +5,7 @@ public class ProductResponseDto {
     private String name;
     private int price;
     private String description;
-
+    private Long version;
     public ProductResponseDto() {
     }
 
@@ -46,5 +46,13 @@ public class ProductResponseDto {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
     }
 }

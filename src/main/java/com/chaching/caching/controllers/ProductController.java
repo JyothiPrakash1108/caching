@@ -35,13 +35,27 @@ public class ProductController {
     public ResponseEntity<ApiResponse<ProductResponseDto>> getProductById(@PathVariable Long productId){
         ProductResponseDto product = productService.getProductById(productId);
         return ResponseEntity.ok()
-                .cacheControl(CacheControl.noCache())                .body(new ApiResponse<>(true, product));
+                .cacheControl(CacheControl.noCache())
+                .eTag("\"" + product.getVersion() + "\"")
+                .body(new ApiResponse<>(true, product));
     }
     @PutMapping("/products/{productId}")
-    public ResponseEntity<ApiResponse<ProductResponseDto>> updateProduct(@PathVariable Long productId,
-            @Valid @RequestBody ProductRequestDto requestDto){
+    public ResponseEntity<ApiResponse<ProductResponseDto>> updateProduct(
+            @RequestHeader(value = "If-Match", required = false) String ifMatch,
+            @PathVariable Long productId,
+            @Valid @RequestBody ProductRequestDto requestDto) {
+        if (ifMatch == null) {
+            return ResponseEntity.status(HttpStatus.PRECONDITION_REQUIRED).build();
+        }
+        ProductResponseDto currentProduct = productService.getProductById(productId);
+        String currentEtag = "\"" + currentProduct.getVersion() + "\"";
+        if (!ifMatch.equals(currentEtag)) {
+            return ResponseEntity.status(HttpStatus.PRECONDITION_FAILED).build();
+        }
         ProductResponseDto updated = productService.updateProduct(productId, requestDto);
-        return ResponseEntity.ok(new ApiResponse<>(true, updated));
+        return ResponseEntity.ok()
+                .eTag("\"" + updated.getVersion() + "\"")
+                .body(new ApiResponse<>(true, updated));
     }
     @GetMapping("/products")
     public ResponseEntity<ApiResponse<List<ProductResponseDto>>> getAllProducts(){
